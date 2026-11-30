@@ -2,7 +2,7 @@
 // @name        CNKI PDF Download
 // @description 中国知网 PDF 下载
 // @author      Arnie97
-// @version     2020.10.20
+// @version     2026.11.29
 // @license     MIT
 // @grant       none
 // @namespace   https://github.com/Arnie97
@@ -12,11 +12,11 @@
 // ==/UserScript==
 
 ((_, $) => {
-    if (!_.title.endsWith('中国知网')) {
+    if (!_.title.endsWith('中国知网') && !$('.zwjLogo > img[alt=中国知网]').length) {
         return;
     }
 
-    $('ul.operate-btn>li>a:first-child').forEach(i => {
+    $(':is(ul.operate-btn, #nav > ul) > li > a:first-child').forEach(i => {
         if (!i.text.includes('整本下载')) {
             return;
         }
